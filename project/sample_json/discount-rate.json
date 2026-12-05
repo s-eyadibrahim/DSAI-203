@@ -1,0 +1,51 @@
+{
+  "overall_pct": 7.45,
+  "by_category": [
+    {
+      "name": "Books",
+      "discount_pct": 7.49
+    },
+    {
+      "name": "Clothing",
+      "discount_pct": 7.45
+    },
+    {
+      "name": "Electronics",
+      "discount_pct": 7.41
+    },
+    {
+      "name": "Home & Kitchen",
+      "discount_pct": 7.51
+    },
+    {
+      "name": "Sports & Outdoors",
+      "discount_pct": 7.44
+    },
+    {
+      "name": "Toys & Games",
+      "discount_pct": 7.41
+    }
+  ],
+  "by_country": [
+    {
+      "name": "Australia",
+      "discount_pct": 7.57
+    },
+    {
+      "name": "Canada",
+      "discount_pct": 7.53
+    },
+    {
+      "name": "India",
+      "discount_pct": 7.35
+    },
+    {
+      "name": "United Kingdom",
+      "discount_pct": 7.55
+    },
+    {
+      "name": "United States",
+      "discount_pct": 7.45
+    }
+  ]
+}

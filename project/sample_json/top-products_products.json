@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Memory Card 128GB",
+    "revenue": 1935138.4,
+    "units": 6240,
+    "avg_discount_pct": 7.93
+  },
+  {
+    "name": "LED Desk Lamp",
+    "revenue": 1921948.41,
+    "units": 6344,
+    "avg_discount_pct": 7.53
+  },
+  {
+    "name": "Mechanical Keyboard",
+    "revenue": 1906963.54,
+    "units": 6161,
+    "avg_discount_pct": 7.17
+  },
+  {
+    "name": "Electric Kettle",
+    "revenue": 1905751.79,
+    "units": 6165,
+    "avg_discount_pct": 7.24
+  },
+  {
+    "name": "Smartwatch",
+    "revenue": 1901275.59,
+    "units": 5983,
+    "avg_discount_pct": 7.24
+  },
+  {
+    "name": "Dress Shirt",
+    "revenue": 1896765.36,
+    "units": 5960,
+    "avg_discount_pct": 7.37
+  },
+  {
+    "name": "Water Bottle",
+    "revenue": 1895467.95,
+    "units": 6275,
+    "avg_discount_pct": 7.39
+  },
+  {
+    "name": "Gaming Mouse",
+    "revenue": 1895103.98,
+    "units": 6170,
+    "avg_discount_pct": 7.41
+  },
+  {
+    "name": "Kids Toy Car",
+    "revenue": 1891082.43,
+    "units": 6131,
+    "avg_discount_pct": 7.19
+  },
+  {
+    "name": "Jeans",
+    "revenue": 1882591.82,
+    "units": 6037,
+    "avg_discount_pct": 6.89
+  }
+]

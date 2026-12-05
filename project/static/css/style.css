@@ -1,0 +1,259 @@
+/* ==========================================================================
+   style.css - Amazon-Style E-Commerce Sales Dashboard (Part C)
+   Layout: title band, sticky filter bar, 6 KPI cards, then 6 charts in 4 rows
+           (2 | 1 3 | 4 5 | 6), as in the Part C wireframe.
+   Colors match chart_common.js: one blue for "what the title is about", quiet grey for the rest.
+   ========================================================================== */
+
+/* ---------- design tokens ---------- */
+:root {
+  --bg: #F4F6F8;
+  --card: #FFFFFF;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --line: #DCE3EC;
+  --accent: #2B79D6;                 /* same blue as ChartKit.COLORS.blue */
+  --accent-soft: #E6F0FB;
+  --axis: #9CA3AF;
+  --danger: #B42318;
+  --danger-soft: #FDECEA;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0 16px 32px;              /* 16px side gutter, also on phones */
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 var(--font-body);
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* ---------- title band ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  padding: 20px 0 12px;
+}
+.top h1 {
+  margin: 0;
+  font: 600 22px/1.2 var(--font-head);
+  letter-spacing: -0.01em;
+}
+.top-right { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
+.src { color: var(--muted); font-size: 12px; }
+.jump {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.jump:hover { text-decoration: underline; }
+
+/* ---------- filter bar (stays at the top while scrolling) ---------- */
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  padding: 10px 0 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.f { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.f label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pair { display: flex; align-items: center; gap: 6px; }
+.to { color: var(--muted); font-size: 12px; }
+
+select, .btn, .toggle button {
+  font: inherit;
+  color: var(--text);
+}
+select, .btn {
+  min-height: 36px;
+  padding: 7px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+select { min-width: 130px; max-width: 190px; cursor: pointer; }
+.btn { cursor: pointer; padding: 7px 16px; }
+select:hover, .btn:hover { border-color: var(--axis); }
+select:focus-visible, .btn:focus-visible, .toggle button:focus-visible, .jump:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- status line under the filters ---------- */
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
+}
+.hint { margin: 0; font-size: 12px; color: var(--muted); }
+.hint.note { margin-top: 2px; }
+.msg {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.msg.error { background: var(--danger-soft); color: var(--danger); }
+
+/* ---------- KPI cards (blue outline = what executives read first) ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.kpi {
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+}
+.kpi .l {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.kpi .v {
+  margin-top: 4px;
+  font: 600 24px/1.2 var(--font-head);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.15s;
+}
+.kpis.is-loading .v { opacity: 0.45; }
+
+/* ---------- chart grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.full { grid-column: 1 / -1; }
+
+.card {
+  scroll-margin-top: 96px;            /* the sticky filter bar must not cover a section reached by a link */
+  min-width: 0;                       /* lets amCharts shrink inside a grid cell */
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.card.lead {                          /* Chart 2: the CEO's main question */
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+.kicker {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.card h2 {
+  margin: 0;
+  font: 600 17px/1.3 var(--font-head);
+  text-wrap: balance;
+}
+.who { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+.chart-box { min-height: 120px; transition: opacity 0.15s; }
+.card.is-loading .chart-box { opacity: 0.45; }
+
+.chart-error {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* ---------- toggle (Chart 4 and Chart 6) ---------- */
+.toggle {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.toggle button {
+  min-height: 30px;
+  padding: 5px 14px;
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.toggle button:hover { background: #F3F6FA; }
+.toggle button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+/* ---------- footer ---------- */
+.foot { margin-top: 20px; font-size: 12px; color: var(--muted); }
+
+/* ---------- tablets and phones: one column, in the order 2, 1, 3, 4, 5, 6 ---------- */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; }
+  .top h1 { font-size: 19px; }
+}
+
+/* phones: the filter bar is no longer sticky (it would cover too much of the screen) */
+@media (max-width: 640px) {
+  .filters { position: static; }
+  .f { flex: 1 1 calc(50% - 7px); }
+  .f-date { flex-basis: 100%; }
+  .f-date .pair select { flex: 1 1 0; }
+  .f select { width: 100%; max-width: none; }
+  .btn { flex: 1 1 100%; }
+  .kpi .v { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .kpi .v, .chart-box { transition: none; }
+}

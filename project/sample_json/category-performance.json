@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Electronics",
+    "revenue": 15584217.18,
+    "units": 50696
+  },
+  {
+    "category": "Sports & Outdoors",
+    "revenue": 15345571.88,
+    "units": 50543
+  },
+  {
+    "category": "Books",
+    "revenue": 15261837.01,
+    "units": 49981
+  },
+  {
+    "category": "Clothing",
+    "revenue": 15253397.5,
+    "units": 49523
+  },
+  {
+    "category": "Toys & Games",
+    "revenue": 15216684.99,
+    "units": 49773
+  },
+  {
+    "category": "Home & Kitchen",
+    "revenue": 15163939.36,
+    "units": 49624
+  }
+]

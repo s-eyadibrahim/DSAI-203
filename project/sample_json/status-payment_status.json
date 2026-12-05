@@ -1,0 +1,67 @@
+{
+  "view": "status",
+  "categories": [
+    "Delivered",
+    "Shipped",
+    "Pending",
+    "Returned",
+    "Cancelled"
+  ],
+  "data": [
+    {
+      "country": "United States",
+      "orders": 70058,
+      "values": {
+        "Delivered": 74.6,
+        "Shipped": 15.18,
+        "Pending": 4.11,
+        "Returned": 3.08,
+        "Cancelled": 3.03
+      }
+    },
+    {
+      "country": "India",
+      "orders": 15051,
+      "values": {
+        "Delivered": 75.14,
+        "Shipped": 14.8,
+        "Pending": 4.08,
+        "Returned": 3.04,
+        "Cancelled": 2.94
+      }
+    },
+    {
+      "country": "Canada",
+      "orders": 5818,
+      "values": {
+        "Delivered": 74.01,
+        "Shipped": 15.62,
+        "Pending": 4.09,
+        "Returned": 3.08,
+        "Cancelled": 3.2
+      }
+    },
+    {
+      "country": "United Kingdom",
+      "orders": 4943,
+      "values": {
+        "Delivered": 73.92,
+        "Shipped": 15.92,
+        "Pending": 3.86,
+        "Returned": 3.18,
+        "Cancelled": 3.12
+      }
+    },
+    {
+      "country": "Australia",
+      "orders": 4130,
+      "values": {
+        "Delivered": 74.89,
+        "Shipped": 15.38,
+        "Pending": 4.43,
+        "Returned": 2.35,
+        "Cancelled": 2.95
+      }
+    }
+  ]
+}

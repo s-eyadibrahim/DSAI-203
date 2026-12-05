@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Charts demo - Chart 1 to Chart 6</title>
+<!-- Open through Flask:  python app.py  ->  http://127.0.0.1:5000/static/charts_demo.html
+     Used to test and take a screenshot of every chart. The real dashboard page (index.html + main.js) does the same calls. -->
+<style>
+  body { font-family: Arial, sans-serif; background: #F4F6F8; color: #1F2937; margin: 0; padding: 16px 24px; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  .filters { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+  .filters label { font-size: 13px; }
+  .card { background: #fff; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
+  .card h2 { font-size: 16px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: center; }
+  .toggle button { border: 1px solid #9CA3AF; background: #fff; padding: 3px 12px; font-size: 12px; cursor: pointer; }
+  .toggle button.on { background: #DCEBFB; border-color: #2B79D6; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Amazon-Style E-Commerce Sales Dashboard - charts demo</h1>
+
+<div class="filters">
+  <label>From <input type="date" id="f-from"></label>
+  <label>To <input type="date" id="f-to"></label>
+  <label>Country <select id="f-country"></select></label>
+  <label>Category <select id="f-category"></select></label>
+  <button id="f-reset">Reset</button>
+</div>
+
+<div class="card"><h2>Monthly revenue, 2020-2024</h2><div id="chart2"></div></div>
+<div class="row">
+  <div class="card"><h2>Revenue by country</h2><div id="chart1"></div></div>
+  <div class="card"><h2>Category performance</h2><div id="chart3"></div></div>
+</div>
+<div class="row">
+  <div class="card">
+    <h2>Top 10 products and brands
+      <span class="toggle" id="t4"><button data-v="products" class="on">Products</button><button data-v="brands">Brands</button></span></h2>
+    <div id="chart4"></div>
+  </div>
+  <div class="card"><h2>Discount rate</h2><div id="chart5"></div></div>
+</div>
+<div class="card">
+  <h2>Order status and payment methods by country
+    <span class="toggle" id="t6"><button data-v="status" class="on">Order status</button><button data-v="payment">Payment method</button></span></h2>
+  <div id="chart6"></div>
+</div>
+
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+<script src="/static/js/charts/chart_common.js"></script>
+<script src="/static/js/charts/chart1.js"></script>
+<script src="/static/js/charts/chart2.js"></script>
+<script src="/static/js/charts/chart3.js"></script>
+<script src="/static/js/charts/chart4.js"></script>
+<script src="/static/js/charts/chart5.js"></script>
+<script src="/static/js/charts/chart6.js"></script>
+<script>
+  var view4 = "products", view6 = "status";
+  function $(id) { return document.getElementById(id); }
+  function getJSON(url) { return fetch(url).then(function (r) { return r.json(); }); }
+
+  function filters() {
+    return { dateFrom: $("f-from").value, dateTo: $("f-to").value, country: $("f-country").value, category: $("f-category").value };
+  }
+  function qs(f) {
+    return "date_from=" + f.dateFrom + "&date_to=" + f.dateTo + "&country=" + encodeURIComponent(f.country) + "&category=" + encodeURIComponent(f.category);
+  }
+  function opts(f, extra) {
+    var o = { dateFrom: f.dateFrom, dateTo: f.dateTo, country: f.country, category: f.category };
+    for (var k in extra) { o[k] = extra[k]; }
+    return o;
+  }
+
+  function refresh() {
+    var f = filters(), q = qs(f);
+    getJSON("/api/revenue-by-country?" + q).then(function (d) { renderChart1("chart1", d, opts(f)); });
+    getJSON("/api/monthly-revenue?" + q).then(function (d) { renderChart2("chart2", d, opts(f)); });
+    getJSON("/api/category-performance?" + q).then(function (d) { renderChart3("chart3", d, opts(f)); });
+    getJSON("/api/top-products?view=" + view4 + "&" + q).then(function (d) { renderChart4("chart4", d, opts(f, { view: view4 })); });
+    getJSON("/api/discount-rate?" + q).then(function (d) { renderChart5("chart5", d, opts(f)); });
+    getJSON("/api/status-payment?view=" + view6 + "&" + q).then(function (d) { renderChart6("chart6", d, opts(f, { view: view6 })); });
+  }
+
+  function fillSelect(id, values) {
+    var s = $(id);
+    s.innerHTML = "";
+    ["All"].concat(values).forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; s.appendChild(o); });
+  }
+  function toggle(boxId, setter) {
+    var btns = $(boxId).getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].onclick = function () {
+        for (var j = 0; j < btns.length; j++) { btns[j].className = ""; }
+        this.className = "on";
+        setter(this.getAttribute("data-v"));
+        refresh();
+      };
+    }
+  }
+
+  getJSON("/api/filter-options").then(function (o) {
+    fillSelect("f-country", o.countries);
+    fillSelect("f-category", o.categories);
+    $("f-from").value = o.date_min; $("f-to").value = o.date_max;
+    ["f-from", "f-to", "f-country", "f-category"].forEach(function (id) { $(id).onchange = refresh; });
+    $("f-reset").onclick = function () {
+      $("f-from").value = o.date_min; $("f-to").value = o.date_max;
+      $("f-country").value = "All"; $("f-category").value = "All";
+      refresh();
+    };
+    toggle("t4", function (v) { view4 = v; });
+    toggle("t6", function (v) { view6 = v; });
+    refresh();
+  });
+</script>
+</body>
+</html>

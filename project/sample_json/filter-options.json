@@ -1,0 +1,19 @@
+{
+  "countries": [
+    "Australia",
+    "Canada",
+    "India",
+    "United Kingdom",
+    "United States"
+  ],
+  "categories": [
+    "Books",
+    "Clothing",
+    "Electronics",
+    "Home & Kitchen",
+    "Sports & Outdoors",
+    "Toys & Games"
+  ],
+  "date_min": "2020-01-01",
+  "date_max": "2024-12-29"
+}

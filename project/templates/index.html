@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon-Style E-Commerce Sales Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Title and source (top band) ===== -->
+  <header class="top">
+    <h1>Amazon-Style E-Commerce Sales Dashboard</h1>
+    <div class="top-right">
+      <span class="src" id="source-line">Source: Amazon.csv · USD</span>
+      <a class="jump" href="#chart6-card">Order status &amp; payments &darr;</a>
+    </div>
+  </header>
+
+  <!-- ===== Shared filters (sticky): Date Range, Country, Category, Reset ===== -->
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="f f-date">
+      <label for="f-from">Date range</label>
+      <div class="pair">
+        <select id="f-from" aria-label="Date range from"></select>
+        <span class="to">to</span>
+        <select id="f-to" aria-label="Date range to"></select>
+      </div>
+    </div>
+    <div class="f">
+      <label for="f-country">Country</label>
+      <select id="f-country"></select>
+    </div>
+    <div class="f">
+      <label for="f-category">Category</label>
+      <select id="f-category"></select>
+    </div>
+    <button id="f-reset" type="button" class="btn">Reset</button>
+  </div>
+
+  <!-- status line: active filters, loading / error messages -->
+  <div class="status-row">
+    <p class="hint" id="filter-summary">Loading filters…</p>
+    <p class="msg" id="status-msg" role="status" aria-live="polite" hidden></p>
+  </div>
+  <p class="hint note">The selected country or category is highlighted or outlined where all values stay visible.</p>
+
+  <!-- ===== Six KPI cards (filled by main.js, order follows the KPI table in Part A) ===== -->
+  <section class="kpis" id="kpis" aria-label="Key performance indicators">
+    <div class="kpi" title="Sum of TotalAmount for the selected filters">
+      <div class="l">Total Revenue</div><div class="v" id="kpi-total_revenue">–</div>
+    </div>
+    <div class="kpi" title="Count of orders for the selected filters">
+      <div class="l">Number of Orders</div><div class="v" id="kpi-orders">–</div>
+    </div>
+    <div class="kpi" title="Sum of Quantity for the selected filters">
+      <div class="l">Units Sold</div><div class="v" id="kpi-units_sold">–</div>
+    </div>
+    <div class="kpi" title="Total Revenue ÷ Number of Orders">
+      <div class="l">Average Order Value</div><div class="v" id="kpi-avg_order_value">–</div>
+    </div>
+    <div class="kpi" title="Sum of Discount Amount (Gross Sales × Discount) for the selected filters">
+      <div class="l">Total Discount Given</div><div class="v" id="kpi-total_discount">–</div>
+    </div>
+    <div class="kpi" title="Returned orders ÷ all orders × 100">
+      <div class="l">Return Rate</div><div class="v" id="kpi-return_rate">–</div>
+    </div>
+  </section>
+
+  <!-- ===== Six charts in four rows: 2 | 1 3 | 4 5 | 6 =====
+       Every chart box (#chart1 ... #chart6) is filled by renderChartN(containerId, data, opts)
+       from static/js/charts/chartN.js. The DOM order is also the mobile order: 2, 1, 3, 4, 5, 6. -->
+  <main class="grid">
+
+    <!-- Row 1: Chart 2 (CEO's main question, full width, blue outline) -->
+    <section class="card lead full" id="chart2-card" aria-labelledby="t2">
+      <div class="head">
+        <div>
+          <p class="kicker">Chart 2 · Q2</p>
+          <h2 id="t2">Monthly revenue</h2>
+          <p class="who">Line chart · CEO and Executive Management</p>
+        </div>
+      </div>
+      <div class="chart-box" id="chart2"></div>
+    </section>
+
+    <!-- Row 2: Chart 1 and Chart 3 -->
+    <section class="card" id="chart1-card" aria-labelledby="t1">
+      <div class="head">
+        <div>
+          <p class="kicker">Chart 1 · Q1</p>
+          <h2 id="t1">Revenue by country</h2>
+          <p class="who">Bar chart · CEO and Country Sales Manager</p>
+        </div>
+      </div>
+      <div class="chart-box" id="chart1"></div>
+    </section>
+
+    <section class="card" id="chart3-card" aria-labelledby="t3">
+      <div class="head">
+        <div>
+          <p class="kicker">Chart 3 · Q3</p>
+          <h2 id="t3">Category performance</h2>
+          <p class="who">Two bar panels · Category and Brand Manager</p>
+        </div>
+      </div>
+      <div class="chart-box" id="chart3"></div>
+    </section>
+
+    <!-- Row 3: Chart 4 (with Products / Brands toggle) and Chart 5 -->
+    <section class="card" id="chart4-card" aria-labelledby="t4">
+      <div class="head">
+        <div>
+          <p class="kicker">Chart 4 · Q4</p>
+          <h2 id="t4">Top 10 products and brands</h2>
+          <p class="who">Bar chart with toggle · Category and Brand Manager</p>
+        </div>
+        <div class="toggle" id="toggle4" role="group" aria-label="Show products or brands">
+          <button type="button" data-view="products" aria-pressed="true">Products</button>
+          <button type="button" data-view="brands" aria-pressed="false">Brands</button>
+        </div>
+      </div>
+      <div class="chart-box" id="chart4"></div>
+    </section>
+
+    <section class="card" id="chart5-card" aria-labelledby="t5">
+      <div class="head">
+        <div>
+          <p class="kicker">Chart 5 · Q5</p>
+          <h2 id="t5">Discount rate</h2>
+          <p class="who">Column chart · Category and Brand Manager</p>
+        </div>
+      </div>
+      <div class="chart-box" id="chart5"></div>
+    </section>
+
+    <!-- Row 4: Chart 6 (with Order status / Payment method toggle, full width) -->
+    <section class="card full" id="chart6-card" aria-labelledby="t6">
+      <div class="head">
+        <div>
+          <p class="kicker">Chart 6 · Q6 and Q7</p>
+          <h2 id="t6">Order status and payment methods by country</h2>
+          <p class="who">Stacked bars with toggle · Operations and Payments Manager</p>
+        </div>
+        <div class="toggle" id="toggle6" role="group" aria-label="Show order status or payment method">
+          <button type="button" data-view="status" aria-pressed="true">Order status</button>
+          <button type="button" data-view="payment" aria-pressed="false">Payment method</button>
+        </div>
+      </div>
+      <div class="chart-box" id="chart6"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    Data: Kaggle “Amazon Sales Dataset” (Rohit Kumar), 100,000 simulated orders. Figures do not represent real Amazon results.
+    Amounts are in USD. Each country is treated as a sales unit (branch).
+  </footer>
+</div>
+
+<!-- amCharts 5 (core, XY charts, animated theme) -->
+<script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+<script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+<!-- chart code written by member B: the helper file first, then the six charts -->
+<script src="{{ url_for('static', filename='js/charts/chart_common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts/chart1.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts/chart2.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts/chart3.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts/chart4.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts/chart5.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts/chart6.js') }}"></script>
+
+<!-- page logic (filters, API calls, calls to the chart functions) -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

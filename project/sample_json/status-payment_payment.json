@@ -1,0 +1,73 @@
+{
+  "view": "payment",
+  "categories": [
+    "Credit Card",
+    "Debit Card",
+    "UPI",
+    "Amazon Pay",
+    "Net Banking",
+    "Cash on Delivery"
+  ],
+  "data": [
+    {
+      "country": "United States",
+      "orders": 70058,
+      "values": {
+        "Credit Card": 35.09,
+        "Debit Card": 19.99,
+        "UPI": 15.03,
+        "Amazon Pay": 15.07,
+        "Net Banking": 9.96,
+        "Cash on Delivery": 4.86
+      }
+    },
+    {
+      "country": "India",
+      "orders": 15051,
+      "values": {
+        "Credit Card": 34.7,
+        "Debit Card": 19.91,
+        "UPI": 15.3,
+        "Amazon Pay": 15.0,
+        "Net Banking": 9.91,
+        "Cash on Delivery": 5.18
+      }
+    },
+    {
+      "country": "Canada",
+      "orders": 5818,
+      "values": {
+        "Credit Card": 34.69,
+        "Debit Card": 20.25,
+        "UPI": 15.07,
+        "Amazon Pay": 14.61,
+        "Net Banking": 10.31,
+        "Cash on Delivery": 5.07
+      }
+    },
+    {
+      "country": "United Kingdom",
+      "orders": 4943,
+      "values": {
+        "Credit Card": 35.14,
+        "Debit Card": 20.31,
+        "UPI": 15.52,
+        "Amazon Pay": 14.81,
+        "Net Banking": 9.59,
+        "Cash on Delivery": 4.63
+      }
+    },
+    {
+      "country": "Australia",
+      "orders": 4130,
+      "values": {
+        "Credit Card": 35.71,
+        "Debit Card": 20.44,
+        "UPI": 14.21,
+        "Amazon Pay": 14.99,
+        "Net Banking": 9.35,
+        "Cash on Delivery": 5.3
+      }
+    }
+  ]
+}

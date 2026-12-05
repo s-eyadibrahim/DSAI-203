@@ -1,0 +1,62 @@
+[
+  {
+    "name": "CoreTech",
+    "revenue": 9343720.59,
+    "units": 30430,
+    "avg_discount_pct": 7.33
+  },
+  {
+    "name": "KiddoFun",
+    "revenue": 9324749.55,
+    "units": 30168,
+    "avg_discount_pct": 7.42
+  },
+  {
+    "name": "ReadMore",
+    "revenue": 9278406.63,
+    "units": 30421,
+    "avg_discount_pct": 7.35
+  },
+  {
+    "name": "UrbanStyle",
+    "revenue": 9249027.45,
+    "units": 30104,
+    "avg_discount_pct": 7.58
+  },
+  {
+    "name": "Zenith",
+    "revenue": 9239960.39,
+    "units": 30058,
+    "avg_discount_pct": 7.54
+  },
+  {
+    "name": "Apex",
+    "revenue": 9147604.72,
+    "units": 29955,
+    "avg_discount_pct": 7.42
+  },
+  {
+    "name": "NexPro",
+    "revenue": 9078824.97,
+    "units": 29791,
+    "avg_discount_pct": 7.42
+  },
+  {
+    "name": "FitLife",
+    "revenue": 9061444.68,
+    "units": 30121,
+    "avg_discount_pct": 7.65
+  },
+  {
+    "name": "BrightLux",
+    "revenue": 9056816.11,
+    "units": 29616,
+    "avg_discount_pct": 7.5
+  },
+  {
+    "name": "HomeEase",
+    "revenue": 9045092.83,
+    "units": 29476,
+    "avg_discount_pct": 7.3
+  }
+]
